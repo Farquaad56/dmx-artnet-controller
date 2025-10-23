@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'dart:io';
 import 'dart:async';
 import 'dart:typed_data';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -11,7 +10,7 @@ void main() {
 }
 
 class ArnetControlApp extends StatelessWidget {
-  const ArnetControlApp({Key? key}) : super(key: key);
+  const ArnetControlApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +26,7 @@ class ArnetControlApp extends StatelessWidget {
 }
 
 class ArnetControlHome extends StatefulWidget {
-  const ArnetControlHome({Key? key}) : super(key: key);
+  const ArnetControlHome({super.key});
 
   @override
   State<ArnetControlHome> createState() => _ArnetControlHomeState();
@@ -45,7 +44,7 @@ class _ArnetControlHomeState extends State<ArnetControlHome> {
 
   // Debug mode
   bool _debugMode = false;
-  List<String> _debugLogs = [];
+  late final List<String> _debugLogs = [];
 
   // DMX values for both projectors (5 channels each)
   final List<int> _dmxProjector1 = List.filled(5, 0);
